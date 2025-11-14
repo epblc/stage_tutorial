@@ -1,53 +1,53 @@
 """
 Environment Setup Checker
 =========================
-Run this script to verify your environment is set up correctly
-before running the chatbot.
+Voer dit script uit om te verifiëren dat je omgeving correct is ingesteld
+voordat je de chatbot draait.
 
-Usage: python check_setup.py
+Gebruik: python check_setup.py
 """
 
 import sys
 import os
 
 def check_python_version():
-    """Check if Python version is 3.13 or newer"""
+    """Controleer of Python versie 3.13 of nieuwer is"""
     version = sys.version_info
-    print(f"✓ Python version: {version.major}.{version.minor}.{version.micro}")
+    print(f"✓ Python versie: {version.major}.{version.minor}.{version.micro}")
 
     if version.major < 3 or (version.major == 3 and version.minor < 13):
-        print("  ⚠️  Warning: Python 3.13+ recommended, but might work with 3.8+")
+        print("  ⚠️  Waarschuwing: Python 3.13+ aanbevolen, maar werkt mogelijk met 3.8+")
         return False
     return True
 
 def check_packages():
-    """Check if required packages are installed"""
+    """Controleer of vereiste packages zijn geïnstalleerd"""
     try:
         import openai
-        print(f"✓ openai package installed (version {openai.__version__})")
+        print(f"✓ openai package geïnstalleerd (versie {openai.__version__})")
     except ImportError:
-        print("✗ openai package NOT installed")
-        print("  Fix: pip install -r requirements.txt")
+        print("✗ openai package NIET geïnstalleerd")
+        print("  Oplossing: pip install -r requirements.txt")
         return False
 
     try:
         import dotenv
-        print("✓ python-dotenv package installed")
+        print("✓ python-dotenv package geïnstalleerd")
     except ImportError:
-        print("✗ python-dotenv package NOT installed")
-        print("  Fix: pip install -r requirements.txt")
+        print("✗ python-dotenv package NIET geïnstalleerd")
+        print("  Oplossing: pip install -r requirements.txt")
         return False
 
     return True
 
 def check_env_file():
-    """Check if .env file exists and has required variables"""
+    """Controleer of .env bestand bestaat en vereiste variabelen heeft"""
     if not os.path.exists(".env"):
-        print("✗ .env file NOT found")
-        print("  Fix: Create .env file and add your Azure credentials")
+        print("✗ .env bestand NIET gevonden")
+        print("  Oplossing: Maak .env bestand en voeg je Azure credentials toe")
         return False
 
-    print("✓ .env file exists")
+    print("✓ .env bestand bestaat")
 
     from dotenv import load_dotenv
     load_dotenv()
@@ -62,10 +62,10 @@ def check_env_file():
     for var in required_vars:
         value = os.getenv(var)
         if not value:
-            print(f"  ✗ {var} is missing or empty")
+            print(f"  ✗ {var} ontbreekt of is leeg")
             all_present = False
         elif value.startswith("your-") or value == "test-key-12345":
-            print(f"  ⚠️  {var} appears to be a placeholder - replace with real value")
+            print(f"  ⚠️  {var} lijkt een placeholder te zijn - vervang met echte waarde")
             all_present = False
         else:
             # Show partial value for verification
@@ -78,7 +78,7 @@ def check_env_file():
     return all_present
 
 def check_endpoint_format():
-    """Check if endpoint URL is correctly formatted"""
+    """Controleer of endpoint URL correct is geformatteerd"""
     from dotenv import load_dotenv
     load_dotenv()
 
@@ -88,18 +88,18 @@ def check_endpoint_format():
         return False
 
     if not endpoint.startswith("https://"):
-        print("  ⚠️  Endpoint should start with https://")
+        print("  ⚠️  Endpoint moet beginnen met https://")
         return False
 
     if not endpoint.endswith("/"):
-        print("  ⚠️  Endpoint should end with /")
+        print("  ⚠️  Endpoint moet eindigen met /")
         return False
 
     if "/openai/deployments" in endpoint:
-        print("  ⚠️  Endpoint should be base URL only, not include /openai/deployments")
+        print("  ⚠️  Endpoint moet alleen basis URL zijn, niet /openai/deployments bevatten")
         return False
 
-    print("✓ Endpoint format looks correct")
+    print("✓ Endpoint formaat ziet er correct uit")
     return True
 
 def main():
@@ -109,10 +109,10 @@ def main():
     print()
 
     checks = [
-        ("Python Version", check_python_version),
-        ("Required Packages", check_packages),
-        ("Environment File", check_env_file),
-        ("Endpoint Format", check_endpoint_format),
+        ("Python Versie", check_python_version),
+        ("Vereiste Packages", check_packages),
+        ("Environment Bestand", check_env_file),
+        ("Endpoint Formaat", check_endpoint_format),
     ]
 
     results = []
@@ -122,15 +122,15 @@ def main():
             result = check_func()
             results.append(result)
         except Exception as e:
-            print(f"✗ Error checking {name}: {e}")
+            print(f"✗ Fout bij controleren {name}: {e}")
             results.append(False)
 
     print("\n" + "=" * 60)
     if all(results):
-        print("✅ All checks passed! You're ready to run the chatbot!")
-        print("   Run: python chatbot.py")
+        print("✅ Alle checks geslaagd! Je bent klaar om de chatbot te draaien!")
+        print("   Voer uit: python chatbot.py")
     else:
-        print("⚠️  Some issues found. Fix them and run this script again.")
+        print("⚠️  Enkele problemen gevonden. Los ze op en voer dit script opnieuw uit.")
     print("=" * 60)
 
 if __name__ == "__main__":

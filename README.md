@@ -1,66 +1,68 @@
 # Python Chatbot Tutorial
 
-Welcome to the Python Chatbot Tutorial for high school students!
+![Chatbot Tutorial](images/pirate_chat.png)
 
-## 🚀 Already Have the Files?
+Welkom bij de Python Chatbot Tutorial voor middelbare scholieren!
 
-**👉 Open `START_HERE.md` and begin the tutorial! 👈**
+## 🚀 Heb Je De Bestanden Al?
 
-This tutorial will teach you how to build an AI-powered chatbot using:
+**👉 Open `START_HERE.md` en begin de tutorial! 👈**
+
+Deze tutorial leert je hoe je een AI-powered chatbot bouwt met:
 - Python 3.13+
 - Azure OpenAI GPT-5-mini
 - Visual Studio Code
 
-## 📁 Project Structure
+## 📁 Project Structuur
 
 ```
 tutorial_python_chatbot/
-├── START_HERE.md         ← Main tutorial (begin here!)
-├── MORE_CHALLENGES.md    ← Extension projects (Day 2)
-├── chatbot.py            ← Your chatbot code
+├── START_HERE.md         ← Hoofdtutorial (begin hier!)
+├── MORE_CHALLENGES.md    ← Uitbreidingsprojecten (Dag 2)
+├── chatbot.py            ← Je chatbot code
 │
-├── instructions/         ← Setup guides
+├── instructions/         ← Setup handleidingen
 │   ├── VSCODE_SETUP.md
 │   ├── PYTHON_INSTALLATION.md
 │   ├── AZURE_SETUP.md
 │   └── PROJECT_OVERVIEW.md
 │
-└── supervisor/           ← For workshop supervisors
+└── supervisor/           ← Voor workshop begeleiders
     └── QUICK_START.md
 ```
 
-## 🎯 Quick Links
+## 🎯 Snelle Links
 
-**For Students:**
-- **[📖 START_HERE.md](START_HERE.md)** - Main tutorial
-- [💻 VS Code Setup](instructions/VSCODE_SETUP.md) - Learn about VS Code and the terminal
-- [🐍 Python Installation](instructions/PYTHON_INSTALLATION.md) - Install Python 3.13+
-- [☁️ Azure Setup](instructions/AZURE_SETUP.md) - Understanding your Azure credentials
-- [🚀 More Challenges](MORE_CHALLENGES.md) - Advanced projects for Day 2
+**Voor Studenten:**
+- **[📖 START_HERE.md](START_HERE.md)** - Hoofdtutorial
+- [💻 VS Code Setup](instructions/VSCODE_SETUP.md) - Leer over VS Code en de terminal
+- [🐍 Python Installatie](instructions/PYTHON_INSTALLATION.md) - Installeer Python 3.13+
+- [☁️ Azure Setup](instructions/AZURE_SETUP.md) - Begrijp je Azure credentials
+- [🚀 Meer Uitdagingen](MORE_CHALLENGES.md) - Geavanceerde projecten voor Dag 2
 
-**For Supervisors:**
-- [📋 Quick Start Guide](supervisor/QUICK_START.md) - Workshop schedule and tips
-- [☁️ Azure Setup Guide](instructions/AZURE_SETUP.md) - How to set up Azure OpenAI
+**Voor Begeleiders:**
+- [📋 Quick Start Gids](supervisor/QUICK_START.md) - Workshop schema en tips
+- [☁️ Azure Setup Gids](instructions/AZURE_SETUP.md) - Hoe Azure OpenAI op te zetten
 
-## ℹ️ About This Tutorial
+## ℹ️ Over Deze Tutorial
 
-This is a 2-day workshop designed for students aged 14-15 to learn:
-- Python programming basics
-- AI and chatbot concepts
-- Terminal/command line usage
-- API integration
+Dit is een 2-daagse workshop ontworpen voor studenten van 14-15 jaar om te leren:
+- Python programmeren basics
+- AI en chatbot concepten
+- Terminal/command line gebruik
+- API integratie
 - Software engineering best practices
 
-**Built with:**
+**Gebouwd met:**
 - Python 3.13+
 - Azure OpenAI SDK
 - GPT-5-mini model
 - Visual Studio Code
 
-## 🤝 Contributing
+## 🤝 Bijdragen
 
-This tutorial was created for a school outreach program. Feel free to adapt it for your own workshops!
+Deze tutorial is gemaakt voor een school outreach programma. Voel je vrij om het aan te passen voor je eigen workshops!
 
 ---
 
-**Ready to start?** Open **[START_HERE.md](START_HERE.md)** and begin your chatbot journey! 🤖
+**Klaar om te beginnen?** Open **[START_HERE.md](START_HERE.md)** en start je chatbot reis! 🤖

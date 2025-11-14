@@ -1,153 +1,157 @@
 """
-Simple Command-Line Chatbot using Azure OpenAI
-================================================
-This chatbot uses Azure's GPT-5-mini model to have conversations with you.
-It remembers the last 20 messages to keep context in the conversation.
+Simpele Command-Line Chatbot met Azure OpenAI
+==============================================
+Deze chatbot gebruikt Azure's GPT-5-mini model om gesprekken met je te voeren.
+Het onthoudt de laatste 20 berichten om context in het gesprek te behouden.
 
-Created for high school students learning about AI and programming!
+Gemaakt voor middelbare scholieren die leren over AI en programmeren!
 """
 
-# Import the necessary libraries
+# Importeer de benodigde libraries
 from openai import AzureOpenAI  # Azure's OpenAI SDK
-import os  # For accessing environment variables
-from dotenv import load_dotenv  # For loading .env file
+import os  # Voor toegang tot environment variabelen
+from dotenv import load_dotenv  # Voor het laden van .env bestand
 
-# Load environment variables from .env file
-# This keeps our API keys safe and separate from our code
+# Laad environment variabelen uit .env bestand
+# Dit houdt onze API keys veilig en gescheiden van onze code
 load_dotenv()
 
-# Initialize the Azure OpenAI client
-# This creates a connection to Azure's AI services
+# Initialiseer de Azure OpenAI client
+# Dit maakt een verbinding met Azure's AI services
 client = AzureOpenAI(
-    api_key=os.getenv("AZURE_OPENAI_API_KEY"),  # Your secret API key
-    api_version="2024-02-15-preview",  # The version of the API we're using
-    azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT")  # The URL to Azure's service
+    api_key=os.getenv("AZURE_OPENAI_API_KEY"),  # Je geheime API key
+    api_version="2024-02-15-preview",  # De versie van de API die we gebruiken
+    azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT")  # De URL naar Azure's service
 )
 
-# Get the deployment name (this is the specific AI model we're using)
+# Haal de deployment name op (dit is het specifieke AI model dat we gebruiken)
 DEPLOYMENT_NAME = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME")
 
-# This is the maximum number of messages to remember
-# We keep 20 messages (10 from you, 10 from the AI) plus the system message
-MAX_HISTORY = 21  # 1 system message + 20 conversation messages
+# Dit is het maximum aantal berichten om te onthouden
+# We houden 20 berichten bij (10 van jou, 10 van de AI) plus de system message
+MAX_HISTORY = 21  # 1 system message + 20 conversatie berichten
 
-# Initialize the conversation history
-# This list will store all messages in our conversation
+# Initialiseer de gespreksgeschiedenis
+# Deze list zal alle berichten in ons gesprek opslaan
 conversation_history = [
     {
         "role": "system",
-        "content": "You are a helpful, friendly AI assistant. You're talking to a high school student who is learning about AI and programming. Be encouraging, clear, and make explanations easy to understand."
+        "content": "Je bent een behulpzame, vriendelijke AI assistent. Je praat met een middelbare scholier die leert over AI en programmeren. Wees bemoedigend, duidelijk, en maak uitleg gemakkelijk te begrijpen."
     }
 ]
 
 
 def add_message_to_history(role, content):
     """
-    Adds a new message to the conversation history.
+    Voegt een nieuw bericht toe aan de gespreksgeschiedenis.
 
     Parameters:
-    - role: Either "user" (for your messages) or "assistant" (for AI responses)
-    - content: The actual text of the message
+    - role: "user" (voor jouw berichten) of "assistant" (voor AI antwoorden)
+    - content: De daadwerkelijke tekst van het bericht
     """
-    # Create a message dictionary
+    # Maak een bericht dictionary
     message = {"role": role, "content": content}
 
-    # Add the message to our history
+    # Voeg het bericht toe aan onze history
     conversation_history.append(message)
 
-    # Keep only the last MAX_HISTORY messages
-    # We always keep the first message (system message), then the most recent ones
+    # Houd alleen de laatste MAX_HISTORY berichten bij
+    # We houden altijd het eerste bericht (system message), dan de meest recente
     if len(conversation_history) > MAX_HISTORY:
-        # Keep the system message (index 0) and the most recent messages
+        # Houd de system message (index 0) en de meest recente berichten
         conversation_history[:] = [conversation_history[0]] + conversation_history[-(MAX_HISTORY-1):]
 
 
 def get_ai_response(user_message):
     """
-    Sends your message to the AI and gets a response.
+    Stuurt je bericht naar de AI en krijgt een antwoord.
 
     Parameters:
-    - user_message: What you typed
+    - user_message: Wat je typte
 
     Returns:
-    - The AI's response as a string
+    - Het antwoord van de AI als string
     """
-    # Add your message to the history
+    # Voeg je bericht toe aan de history
     add_message_to_history("user", user_message)
 
     try:
-        # Send the entire conversation history to Azure OpenAI
-        # This allows the AI to understand the context of your conversation
+        # Stuur de hele gespreksgeschiedenis naar Azure OpenAI
+        # Dit stelt de AI in staat om de context van je gesprek te begrijpen
         response = client.chat.completions.create(
-            model=DEPLOYMENT_NAME,  # Which AI model to use
-            messages=conversation_history,  # All the messages so far
-            max_completion_tokens=500  # Maximum length of the response
+            model=DEPLOYMENT_NAME,  # Welk AI model te gebruiken
+            messages=conversation_history,  # Alle berichten tot nu toe
+            max_completion_tokens=10000  # Maximale lengte van het antwoord
         )
 
-        # Extract the AI's response from the API response
+        # Haal het antwoord van de AI uit de API response
         ai_message = response.choices[0].message.content
 
-        # Add the AI's response to the history
+        # Check of antwoord werd afgekapt door token limiet
+        if response.choices[0].finish_reason == "length":
+            ai_message += "\n\n[Opmerking: Het antwoord werd afgekapt. Vraag om een kortere uitleg of verhoog max_completion_tokens in de code]"
+
+        # Voeg het antwoord van de AI toe aan de history
         add_message_to_history("assistant", ai_message)
 
-        # Return the response
+        # Geef het antwoord terug
         return ai_message
 
     except Exception as e:
-        # If something goes wrong, return an error message
-        return f"Sorry, I encountered an error: {str(e)}"
+        # Als er iets misgaat, geef een foutmelding terug
+        return f"Sorry, er is een fout opgetreden: {str(e)}"
 
 
 def clear_history():
     """
-    Clears the conversation history (except the system message).
-    This gives you a fresh start while keeping the AI's personality.
+    Wist de gespreksgeschiedenis (behalve de system message).
+    Dit geeft je een frisse start terwijl de AI's persoonlijkheid behouden blijft.
     """
     global conversation_history
-    # Keep only the system message (the first one)
+    # Houd alleen de system message (de eerste)
     conversation_history = [conversation_history[0]]
-    print("\n✓ Conversation history cleared!\n")
+    print("\n✓ Gespreksgeschiedenis gewist!\n")
 
 
 def main():
     """
-    The main function that runs the chatbot.
-    This creates a loop that keeps asking for your input.
+    De main functie die de chatbot draait.
+    Dit creëert een loop die blijft vragen om je input.
     """
     print("=" * 60)
-    print("Welcome to Your AI Chatbot!")
+    print("Welkom bij Je AI Chatbot!")
     print("=" * 60)
-    print("\nChatbot is ready! Type 'quit' or 'exit' to end the conversation.")
-    print("Type 'clear' to clear the conversation history.")
+    print("\nChatbot is klaar! Typ 'quit' of 'exit' om het gesprek te beëindigen.")
+    print("Typ 'clear' om de gespreksgeschiedenis te wissen.")
     print()
 
-    # Main conversation loop
+    # Hoofd conversatie loop
     while True:
-        # Get input from the user
-        user_input = input("You: ").strip()
+        # Krijg input van de gebruiker
+        user_input = input("Jij: ").strip()
 
-        # Check if the user wants to quit
+        # Check of de gebruiker wil stoppen
         if user_input.lower() in ['quit', 'exit']:
-            print("\nThanks for chatting! Goodbye! 👋\n")
+            print("\nBedankt voor het chatten! Tot ziens! 👋\n")
             break
 
-        # Check if the user wants to clear history
+        # Check of de gebruiker de history wil wissen
         if user_input.lower() == 'clear':
             clear_history()
             continue
 
-        # Skip empty messages
+        # Sla lege berichten over
         if not user_input:
             continue
 
-        # Get the AI's response
+        # Krijg het antwoord van de AI
         print("\nAI: ", end="", flush=True)
         response = get_ai_response(user_input)
         print(response)
-        print()  # Empty line for better readability
+        print()  # Lege regel voor betere leesbaarheid
 
 
-# This is the entry point of the program
-# When you run "python chatbot.py", this is what executes
+# Dit is het startpunt van het programma
+# Wanneer je "python chatbot.py" uitvoert, wordt dit uitgevoerd
 if __name__ == "__main__":
     main()
