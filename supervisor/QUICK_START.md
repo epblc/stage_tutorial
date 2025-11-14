@@ -155,7 +155,37 @@ cd tutorial_python_chatbot
    - No quotes around values
    - File must be saved!
 
-8. **First Run**
+8. **Verify Setup (Recommended)**
+
+   Before running the chatbot, use the setup checker to catch common issues:
+
+   ```bash
+   # Windows
+   python check_setup.py
+
+   # Mac/Linux
+   python3 check_setup.py
+   ```
+
+   **What it checks:**
+   - ✓ Python version (3.13+ recommended)
+   - ✓ Required packages installed (`openai`, `python-dotenv`)
+   - ✓ `.env` file exists and has all 3 variables
+   - ✓ Endpoint URL format is correct
+   - ✓ Detects placeholder values that need to be replaced
+
+   **If all checks pass:**
+   ```
+   ✅ All checks passed! You're ready to run the chatbot!
+      Run: python chatbot.py
+   ```
+
+   **If issues found:**
+   The script will show exactly what's wrong and how to fix it.
+
+   **Pro Tip:** Have students run this BEFORE asking for help - it catches 90% of setup issues!
+
+9. **First Run**
    ```bash
    # Windows
    python chatbot.py
@@ -229,6 +259,17 @@ Students choose 1-2 extension projects based on interest:
 
 ## Common Issues & Solutions
 
+### First: Run the Diagnostic Tool!
+
+Before troubleshooting manually, always run the setup checker:
+
+```bash
+python check_setup.py    # Windows
+python3 check_setup.py   # Mac/Linux
+```
+
+This catches most common issues automatically. If it still doesn't work, check below:
+
 ### Installation Issues
 
 **"pip not found"**
@@ -272,6 +313,7 @@ Students choose 1-2 extension projects based on interest:
 3. **Test the full setup** on both Windows and Mac beforehand
 4. **Print the Quick Start** for easy reference
 5. **Have extension project ideas** on a whiteboard
+6. **Use `check_setup.py` as first troubleshooting step** - saves tons of debugging time!
 
 ### For Fast Learners:
 
@@ -346,6 +388,9 @@ cd C:\Users\YourName\Documents\tutorial_python_chatbot
 # Install dependencies
 pip install -r requirements.txt
 
+# Verify setup (before first run)
+python check_setup.py
+
 # Run chatbot
 python chatbot.py
 
@@ -360,6 +405,9 @@ cd ~/Documents/tutorial_python_chatbot
 
 # Install dependencies
 pip3 install -r requirements.txt
+
+# Verify setup (before first run)
+python3 check_setup.py
 
 # Run chatbot
 python3 chatbot.py

@@ -300,6 +300,101 @@ Currently remembers 20 messages. Try 10 for shorter memory, or 30 for better con
 **3. Add a Message Counter**
 Show how many messages you've sent. Great for tracking your conversation!
 
+### 🌟 Beginner+ Challenges (Bridge to Intermediate)
+
+These challenges are a bit more complex than the beginner ones, but still manageable! They'll teach you important skills that you'll use in the intermediate projects.
+
+**1. Add a Welcome Message with User's Name**
+
+Make your chatbot personal by asking for the user's name when it starts!
+
+**What you'll learn:** Getting user input, storing variables, string formatting
+
+**Where to add it:** In the `main()` function, right after the welcome message (around line 123)
+
+**Hints:**
+```python
+# After printing the welcome message, add:
+user_name = input("What's your name? ").strip()
+print(f"Great to meet you, {user_name}! Let's chat!\n")
+
+# Then when displaying AI responses, you could use:
+print(f"\nAI (speaking to {user_name}): ", end="", flush=True)
+```
+
+**You'll know it worked when:**
+- ✓ The chatbot asks for your name when it starts
+- ✓ It greets you by name
+- ✓ Your name appears in the conversation somewhere
+
+---
+
+**2. Add a Word Counter**
+
+Show how many words the user typed in each message. Great for seeing message complexity!
+
+**What you'll learn:** String manipulation, counting, basic text analysis
+
+**Where to add it:** In the main loop, right after getting user input (around line 141)
+
+**Hints:**
+```python
+# After getting user_input, add:
+word_count = len(user_input.split())
+print(f"[You typed {word_count} word{'s' if word_count != 1 else ''}]")
+```
+
+**Bonus challenge:** Also count the words in the AI's response!
+
+**You'll know it worked when:**
+- ✓ After typing a message, you see "[You typed 5 words]" or similar
+- ✓ The count is accurate (try "hello world" = 2 words)
+- ✓ Singular/plural works correctly (1 word, not 1 words)
+
+---
+
+**3. Add Response Time Display**
+
+Show how long the AI took to think and respond. This teaches you about timing code execution!
+
+**What you'll learn:** Time tracking, performance measurement, working with the `time` module
+
+**Where to add it:** Around the `get_ai_response()` call in the main loop (around line 145)
+
+**Hints:**
+```python
+# At the top of your file, add to imports:
+import time
+
+# In the main loop, before getting AI response:
+start_time = time.time()
+
+print("\nAI: ", end="", flush=True)
+response = get_ai_response(user_input)
+print(response)
+
+# After getting the response:
+end_time = time.time()
+elapsed = end_time - start_time
+print(f"[Response time: {elapsed:.2f} seconds]")
+```
+
+**You'll know it worked when:**
+- ✓ After each AI response, you see something like "[Response time: 1.23 seconds]"
+- ✓ The time is accurate (should be 1-5 seconds typically)
+- ✓ The format shows 2 decimal places (like 2.45, not 2.4567891)
+
+---
+
+**Why these challenges matter:**
+
+These three challenges teach you skills you'll use in the intermediate projects:
+- **User input** → You'll need this for saving conversations (entering filename)
+- **String processing** → You'll need this for command handling and parsing
+- **Time tracking** → You'll need this for conversation analytics and statistics
+
+**Pro Tip:** Try combining challenges! For example, track the total conversation time alongside the message counter, or ask for the user's name and use it in your custom personality!
+
 ### 🔥 Intermediate Challenges (Getting Serious!)
 
 **1. Show Conversation History**
