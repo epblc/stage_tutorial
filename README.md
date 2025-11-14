@@ -1,4 +1,4 @@
-# Python Chatbot Tutorial
+# Je eigen chatbot maken!
 
 ![Chatbot Tutorial](images/pirate_chat.png)
 
